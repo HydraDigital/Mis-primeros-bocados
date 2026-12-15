@@ -2,6 +2,30 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/acceso-:token",
+      "destination": "https://mis-primeros-bocados-acceso.vercel.app/acceso-:token/index.html"
+    },
+    {
+      "source": "/acceso-:token/:path*",
+      "destination": "https://mis-primeros-bocados-acceso.vercel.app/acceso-:token/:path*"
+    },
+    {
+      "source": "/juegos-:token",
+      "destination": "https://mis-primeros-bocados-acceso.vercel.app/juegos-:token/index.html"
+    },
+    {
+      "source": "/juegos-:token/:path*",
+      "destination": "https://mis-primeros-bocados-acceso.vercel.app/juegos-:token/:path*"
+    },
+    {
+      "source": "/noches-:token",
+      "destination": "https://mis-primeros-bocados-acceso.vercel.app/noches-:token/index.html"
+    },
+    {
+      "source": "/noches-:token/:path*",
+      "destination": "https://mis-primeros-bocados-acceso.vercel.app/noches-:token/:path*"
+    },
+    {
       "source": "/checkout",
       "destination": "https://mis-primeros-bocados-checkout.vercel.app/checkout"
     },
