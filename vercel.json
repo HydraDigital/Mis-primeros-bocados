@@ -1,11 +1,24 @@
 {
+  "trailingSlash": false,
   "rewrites": [
-    { "source": "/checkout", "destination": "https://mis-primeros-bocados-checkout.vercel.app/checkout" },
-    { "source": "/checkout/:path*", "destination": "https://mis-primeros-bocados-checkout.vercel.app/checkout/:path*" },
+    {
+      "source": "/checkout",
+      "destination": "https://mis-primeros-bocados-checkout.vercel.app/checkout"
+    },
+    {
+      "source": "/checkout/:path*",
+      "destination": "https://mis-primeros-bocados-checkout.vercel.app/checkout/:path*"
+    },
     {
       "source": "/.well-known/apple-developer-merchantid-domain-association",
       "destination": "https://whop.com/.well-known/apple-platform-integrator/apple-developer-merchantid-domain-association"
     }
   ],
-  "redirects": [{ "source": "/gracias", "destination": "/checkout/gracias", "permanent": false }]
+  "redirects": [
+    {
+      "source": "/gracias",
+      "destination": "/checkout/gracias",
+      "permanent": false
+    }
+  ]
 }
