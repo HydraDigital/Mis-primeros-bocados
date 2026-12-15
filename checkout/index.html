@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout - Mis Primeros Bocados</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://cdn.whop.com">
+<link rel="preconnect" href="https://api.whop.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#171717;background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.top{display:flex;align-items:center;gap:8px;padding:14px 16px;font-weight:600;font-size:15px;color:#1f2937;border-bottom:1px solid #f1f1f1}
+.top svg{color:#16a34a}
+.live{background:#1f1f1f;color:#e5e7eb;font-size:13px;text-align:center;padding:9px 12px;display:flex;align-items:center;justify-content:center;gap:8px}
+.live b{color:#fff}
+.dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 rgba(74,222,128,.7);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}70%{box-shadow:0 0 0 7px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.banner{max-width:640px;margin:0 auto}
+.banner img{width:100%;height:auto}
+.wrap{max-width:480px;margin:0 auto;padding:22px 16px 40px}
+.prod{display:flex;gap:16px;align-items:center;padding-bottom:20px;border-bottom:1px solid #eee;margin-bottom:22px}
+.prod img{width:64px;height:auto;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.prod h1{font-size:16px;font-weight:600;color:#111}
+.old{font-size:13px;color:#9ca3af;text-decoration:line-through}
+.now{font-size:19px;font-weight:700;color:#5aa832}
+.bumps{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.bump{display:flex;gap:12px;align-items:flex-start;border:2px solid #d1d5db;border-radius:8px;padding:14px}
+.bump.on{border-color:#009d43;background:#f3fbf6}
+.bump input{width:18px;height:18px;margin-top:6px;accent-color:#009d43;flex:none}
+.bump img{width:38px;height:auto;border-radius:4px;flex:none}
+.bump .bi{flex:1}
+.bump .bt{font-family:"DM Sans",Inter,sans-serif;font-weight:700;font-size:15px;color:#1f2937}
+.bump .bp{font-size:12px;margin-top:2px}
+.bump .bp s{color:#9ca3af;margin-right:6px}
+.bump .bp b{color:#5aa832;font-size:14px}
+.bump button{display:block;margin:10px 0 0 auto;background:#009d43;color:#fff;border:0;border-radius:6px;font:700 12.5px "DM Sans",Inter,sans-serif;padding:9px 14px;cursor:pointer;width:100%;max-width:240px}
+.bump.on button{background:#fff;color:#009d43;box-shadow:inset 0 0 0 1px #009d43}
+.all{display:flex;gap:12px;align-items:center;border:1px solid #d1d5db;border-radius:8px;padding:12px 14px;font-family:"DM Sans",Inter,sans-serif;font-weight:700;font-size:15px;color:#1f2937;cursor:pointer}
+.all input{width:18px;height:18px;accent-color:#009d43}
+#whop-checkout{min-height:560px;position:relative}
+.loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#6b7280;font-size:14px}
+.spin{width:28px;height:28px;border:3px solid #e5e7eb;border-top-color:#5aa832;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.trust{display:flex;justify-content:center;gap:18px;font-size:12px;color:#4b5563;margin:16px 0 22px}
+.trust span{display:flex;align-items:center;gap:5px}
+.methods{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:-8px 0 22px}
+.methods span{font-size:11px;font-weight:600;color:#374151;border:1px solid #e5e7eb;border-radius:5px;padding:4px 7px;background:#fafafa}
+.sum{border:1px solid #e5e7eb;border-radius:8px;overflow:hidden}
+.sum summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:16px;cursor:pointer}
+.sum summary::-webkit-details-marker{display:none}
+.sum summary .l{color:#5aa832;font-size:14px;display:flex;align-items:center;gap:6px}
+.sum summary .l svg{transition:transform .2s}
+.sum[open] summary .l svg{transform:rotate(180deg)}
+.sum summary .r{font-weight:700;font-size:16px}
+.sbody{border-top:1px solid #f0f0f0;padding:16px}
+.srow{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.srow img{width:46px;border-radius:4px}
+.srow .n{flex:1;font-size:13px;font-weight:500}
+.srow .p{font-size:13px}
+.tag{display:inline-block;margin-top:5px;font-size:11px;color:#15803d;background:#ecfdf3;border-radius:999px;padding:2px 8px}
+.bonus{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#6b7280;padding:4px 0}
+.bonus .bv{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.bonus s{color:#9ca3af}
+.free{background:#22c55e;color:#fff;font-weight:700;font-size:10px;border-radius:3px;padding:2px 6px}
+.tot{display:flex;justify-content:space-between;border-top:1px solid #f0f0f0;margin-top:12px;padding-top:12px;font-size:13px;color:#4b5563}
+.tot .tv{text-align:right}
+.tot .tv s{display:block;font-size:12px;color:#9ca3af}
+.tot .tv b{font-size:17px;color:#111}
+.save{text-align:right;color:#15803d;font-size:12px;margin-top:10px}
+.foot{display:flex;justify-content:center;gap:18px;margin-top:26px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.foot a{color:#6b7280}
+.legal{font-size:11px;color:#9ca3af;text-align:center;margin-top:12px;line-height:1.5}
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1587792992194083');
+fbq('track','PageView');
+</script>
+<!-- Microsoft Clarity -->
+<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","z6jps0jvrb");</script>
+</head>
+<body>
+
+<div class="top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pago seguro</div>
+<div class="live"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.6c3 .2 5.5 2.2 5.5 5.4"/></svg><span><b id="viewers">6 personas</b> están comprando ahora mismo</span><i class="dot"></i></div>
+
+<div class="banner"><img src="../assets/img/checkout-banner.jpg" alt="¡Llévalo hoy con 4 bonos de regalo!" width="1200" height="494"></div>
+
+<main class="wrap">
+  <div class="prod">
+    <img src="../assets/img/checkout-producto.jpg" alt="Mis Primeros Bocados" width="64" height="114">
+    <div>
+      <h1>Mis Primeros Bocados</h1>
+      <div class="old">29,90 €</div>
+      <div class="now">9,90 €</div>
+    </div>
+  </div>
+
+  <div class="bumps" id="bumps" hidden></div>
+
+  <div id="whop-checkout"><div class="loading" id="loading"><i class="spin"></i>Cargando el pago seguro…</div></div>
+
+  <div class="trust">
+    <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pago seguro</span>
+    <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Garantía de 7 días</span>
+  </div>
+  <div class="methods"><span>Tarjeta</span><span>Bancontact</span><span>Transferencia</span><span>SEPA</span></div>
+
+  <details class="sum">
+    <summary><span class="l">Resumen del pedido <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></span><span class="r" id="sumTotal">9,90 €</span></summary>
+    <div class="sbody">
+      <div class="srow"><img src="../assets/img/checkout-producto.jpg" alt=""><div class="n">Mis Primeros Bocados<br><span class="tag">🎁 +4 bonos gratis</span></div><div class="p">9,90 €</div></div>
+      <div class="bonus"><span>Bono #1: Snacks saludables para bebés</span><span class="bv"><s>15,00 €</s><i class="free">GRATIS</i></span></div>
+      <div class="bonus"><span>Bono #2: Dulces saludables para bebés</span><span class="bv"><s>15,00 €</s><i class="free">GRATIS</i></span></div>
+      <div class="bonus"><span>Bono #3: Lista de la compra + planificador nutricional</span><span class="bv"><s>15,00 €</s><i class="free">GRATIS</i></span></div>
+      <div class="bonus"><span>Bono #4: Guía de alérgenos + cortes BLW</span><span class="bv"><s>15,00 €</s><i class="free">GRATIS</i></span></div>
+      <div id="sumBumps"></div>
+      <div class="tot"><span>Precio total</span><span class="tv"><s id="totOld">89,90 €</s><b id="totNow">9,90 €</b></span></div>
+      <div class="save" id="save">Ahorras 80,00 €</div>
+    </div>
+  </details>
+
+  <div class="foot"><a href="../#faq">Preguntas frecuentes</a><a href="mailto:mpbocados@gmail.com">Contacto</a></div>
+  <p class="legal">Tienes 14 días naturales para ejercer tu derecho de desistimiento. Escríbenos a mpbocados@gmail.com.</p>
+</main>
+
+<script type="module">
+import { loadWhop } from '../assets/js/whop-elements-1.10.0.js';
+
+/* ====== CONFIGURACIÓN ======
+   PLAN: el plan principal de Whop (9,90 €).
+   BUMPS: ofertas extra. Un bump con plan vacío no se muestra.
+   Para activar uno, crea el producto en Whop y pega aquí su plan_… */
+const PLAN = 'plan_HqGsLf17OjQfG';
+const BASE = 9.90;
+const BUMPS = [
+  { id: 'juegos', plan: '', name: '🧸 Mis Primeros Juegos', img: '../assets/img/bump-juegos.jpg', old: 14.90, price: 4.90 },
+  { id: 'noches', plan: '', name: '🌙 Mis Primeras Noches', img: '../assets/img/bump-noches.jpg', old: 14.90, price: 4.90 },
+];
+/* =========================== */
+
+const eur = n => n.toFixed(2).replace('.', ',') + ' €';
+const active = BUMPS.filter(b => b.plan);
+const chosen = new Set();
+
+// Personas comprando ahora (5–9, cambia cada tanto)
+const v = document.getElementById('viewers');
+const setV = () => { v.textContent = (5 + Math.floor(Math.random() * 5)) + ' personas'; };
+setV(); setInterval(setV, 9000);
+
+// UTMs que vienen de la página de ventas → atribución en Whop
+const q = new URLSearchParams(location.search);
+const attribution = { source: 'misprimerosbocados.online' };
+const map = { utm_source: 'utmSource', utm_medium: 'utmMedium', utm_campaign: 'utmCampaign', utm_term: 'utmTerm', utm_content: 'utmContent' };
+const extra = {};
+for (const [k, val] of q) {
+  if (map[k]) attribution[map[k]] = val;
+  else if (k.startsWith('utm_')) extra[k] = val;
+}
+if (Object.keys(extra).length) attribution.utm = extra;
+const meta = {};
+for (const k of ['fbclid', 'gclid', 'ttclid', 'src', 'sck']) if (q.get(k)) meta[k] = q.get(k).slice(0, 200);
+
+const total = () => BASE + active.filter(b => chosen.has(b.id)).reduce((s, b) => s + b.price, 0);
+
+function renderSummary() {
+  const t = total();
+  const sel = active.filter(b => chosen.has(b.id));
+  document.getElementById('sumBumps').innerHTML = sel.map(b =>
+    `<div class="srow" style="margin-top:12px"><img src="${b.img}" alt=""><div class="n">${b.name}</div><div class="p">${eur(b.price)}</div></div>`).join('');
+  const old = 89.90 + sel.reduce((s, b) => s + b.old, 0);
+  document.getElementById('sumTotal').textContent = eur(t);
+  document.getElementById('totNow').textContent = eur(t);
+  document.getElementById('totOld').textContent = eur(old);
+  document.getElementById('save').textContent = 'Ahorras ' + eur(old - t);
+}
+
+// Bumps
+const box = document.getElementById('bumps');
+if (active.length) {
+  box.hidden = false;
+  box.innerHTML = active.map(b => `
+    <label class="bump" data-id="${b.id}">
+      <input type="checkbox">
+      <img src="${b.img}" alt="">
+      <span class="bi"><span class="bt">${b.name}</span>
+        <span class="bp"><s>${eur(b.old)}</s><b>+${eur(b.price)}</b></span>
+        <button type="button">+ Añadir a tu compra</button></span>
+    </label>`).join('') + (active.length > 1 ? `<label class="all"><input type="checkbox" id="allBumps">Añadir todas las ofertas a mi compra</label>` : '');
+  const sync = () => {
+    box.querySelectorAll('.bump').forEach(el => {
+      const on = chosen.has(el.dataset.id);
+      el.classList.toggle('on', on);
+      el.querySelector('input').checked = on;
+      el.querySelector('button').textContent = on ? '✓ Añadido' : '+ Añadir a tu compra';
+    });
+    const all = document.getElementById('allBumps');
+    if (all) all.checked = chosen.size === active.length;
+    renderSummary();
+    mount();
+  };
+  box.querySelectorAll('.bump').forEach(el => {
+    const toggle = e => { e.preventDefault(); const id = el.dataset.id; chosen.has(id) ? chosen.delete(id) : chosen.add(id); sync(); };
+    el.querySelector('input').addEventListener('click', toggle);
+    el.querySelector('button').addEventListener('click', toggle);
+  });
+  const all = document.getElementById('allBumps');
+  if (all) all.addEventListener('change', () => { if (all.checked) active.forEach(b => chosen.add(b.id)); else chosen.clear(); sync(); });
+}
+
+// Whop
+const loadingEl = document.getElementById('loading');
+let whop, handle;
+function onComplete(r) {
+  if (r.result !== 'payment') return;
+  const key = 'mpb_purchase_' + r.paymentId;
+  if (sessionStorage.getItem(key) || localStorage.getItem(key)) return;
+  localStorage.setItem(key, '1');
+  try { fbq('track', 'Purchase', { content_name: 'Mis Primeros Bocados', value: +total().toFixed(2), currency: 'EUR' }, { eventID: r.paymentId }); } catch (e) {}
+  try { sessionStorage.setItem('mpb_total', total().toFixed(2)); } catch (e) {}
+}
+
+async function mount() {
+  try { sessionStorage.setItem('mpb_total', total().toFixed(2)); } catch (e) {}
+  const items = [{ plan: PLAN, quantity: 1 }, ...active.filter(b => chosen.has(b.id)).map(b => ({ plan: b.plan, quantity: 1 }))];
+  if (handle) { try { handle.destroy(); } catch (e) {} handle = null; }
+  const host = document.getElementById('whop-checkout');
+  host.querySelectorAll(':scope > :not(#loading)').forEach(n => n.remove());
+  loadingEl.style.display = 'flex';
+  const slot = document.createElement('div'); host.appendChild(slot);
+  handle = whop.checkout.create({
+    items,
+    returnUrl: location.origin + location.pathname.replace(/checkout\/?(index\.html)?$/, '') + 'gracias/',
+    attribution,
+    metadata: { origen: 'checkout-es', ...meta },
+    locale: 'es',
+    appearance: { theme: { appearance: 'light', accentColor: 'grass', grayColor: 'gray' } },
+    onComplete,
+    onLoadingChange: l => { if (!l) loadingEl.style.display = 'none'; },
+  });
+  handle.create('checkout', {}).mount(slot);
+}
+
+try {
+  whop = (await loadWhop())({ locale: 'es' });
+  renderSummary();
+  await mount();
+} catch (e) {
+  loadingEl.innerHTML = 'No pudimos cargar el pago. <a href="https://whop.com/checkout/' + PLAN + '">Pagar aquí</a>';
+  console.error(e);
+}
+</script>
+</body>
+</html>
