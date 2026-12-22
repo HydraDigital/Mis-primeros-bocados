@@ -26,6 +26,14 @@
       "destination": "https://mis-primeros-bocados-acceso.vercel.app/noches-:token/:path*"
     },
     {
+      "source": "/guia-:token",
+      "destination": "https://mis-primeros-bocados-acceso.vercel.app/guia-:token/index.html"
+    },
+    {
+      "source": "/guia-:token/:path*",
+      "destination": "https://mis-primeros-bocados-acceso.vercel.app/guia-:token/:path*"
+    },
+    {
       "source": "/recetario-:token",
       "destination": "https://mis-primeros-bocados-acceso.vercel.app/recetario-:token/index.html"
     },
