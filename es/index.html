@@ -251,7 +251,7 @@ var SHOW_COUNTDOWN = true;
 (function () {
   // Los botones de compra apuntan al checkout (Whop). Se les suman las UTMs del anuncio.
   var params = new URLSearchParams(location.search), keep = new URLSearchParams();
-  params.forEach(function (v, k) { if (k.indexOf("utm_") === 0 || k === "fbclid") keep.set(k, v); });
+  params.forEach(function (v, k) { if (k.indexOf("utm_") === 0 || k === "fbclid" || k === "ttclid") keep.set(k, v); });
   document.querySelectorAll("[data-cta]").forEach(function (a) { var q = new URLSearchParams(keep); if (a.dataset.plan) q.set("plan", a.dataset.plan); var qs = q.toString(); a.href = "/checkout" + (qs ? "?" + qs : ""); });
 
   // Menú móvil
