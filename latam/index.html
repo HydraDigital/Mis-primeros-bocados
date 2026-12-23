@@ -23,7 +23,7 @@
 <!-- País según la IP: /latam/pais.js lo elige Vercel (vercel.json). Prueba: ?pais=mx, co, cl, ar, pe, uy, ec, us -->
 <script src="/latam/pais.js"></script>
 <script>
-// Misma tabla que src/config/paises.ts del checkout: mantén las dos iguales. Precio base en euros × cambio, redondeado al paso.
+// Misma tabla que src/config/paises.ts del checkout: mantén las dos iguales. Precio base en euros × cambio, redondeado al paso. 10.28 € = US$ 11 (LATAM_PRINCIPAL en el checkout).
 (function(){
   var P={
     MX:["México",21.3637,10,"MX$",",",["OXXO","SPEI"]],
@@ -39,7 +39,7 @@
   var id=P[q]?q:(P[window.MPB_PAIS]?window.MPB_PAIS:"US"),p=P[id];
   function c(e){return Math.round(e*p[1]/p[2])*p[2];}
   function f(n){return p[3]+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,p[4]);}
-  var hoy=c(17),bono=c(15),antes=c(29.9)+4*bono,loc=p[5];
+  var hoy=c(10.28),bono=c(15),antes=c(29.9)+4*bono,loc=p[5];
   var lista=loc.length>1?loc.slice(0,-1).join(", ")+" o "+loc[loc.length-1]:loc[0]||"";
   var V={antes:f(antes),hoy:f(hoy),ahorro:f(antes-hoy),bono:f(bono),bonos:f(4*bono),
     locales:lista?"En "+p[0]+" también puedes pagar con "+lista+".":"",
