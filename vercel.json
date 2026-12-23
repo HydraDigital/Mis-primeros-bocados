@@ -52,6 +52,87 @@
     {
       "source": "/.well-known/apple-developer-merchantid-domain-association",
       "destination": "https://whop.com/.well-known/apple-platform-integrator/apple-developer-merchantid-domain-association"
+    },
+    {
+      "source": "/latam/pais.js",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "MX"
+        }
+      ],
+      "destination": "/latam/paises/mx.js"
+    },
+    {
+      "source": "/latam/pais.js",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "CO"
+        }
+      ],
+      "destination": "/latam/paises/co.js"
+    },
+    {
+      "source": "/latam/pais.js",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "CL"
+        }
+      ],
+      "destination": "/latam/paises/cl.js"
+    },
+    {
+      "source": "/latam/pais.js",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "AR"
+        }
+      ],
+      "destination": "/latam/paises/ar.js"
+    },
+    {
+      "source": "/latam/pais.js",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "PE"
+        }
+      ],
+      "destination": "/latam/paises/pe.js"
+    },
+    {
+      "source": "/latam/pais.js",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "UY"
+        }
+      ],
+      "destination": "/latam/paises/uy.js"
+    },
+    {
+      "source": "/latam/pais.js",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "EC"
+        }
+      ],
+      "destination": "/latam/paises/ec.js"
+    },
+    {
+      "source": "/latam/pais.js",
+      "destination": "/latam/paises/us.js"
     }
   ],
   "redirects": [
@@ -59,6 +140,17 @@
       "source": "/gracias",
       "destination": "/checkout/gracias",
       "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/latam/pais.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ]
 }
